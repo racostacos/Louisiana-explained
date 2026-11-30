@@ -181,7 +181,7 @@ nav a:hover, .text-link:hover { text-decoration-thickness: 2px; text-decoration-
       <a class="wordmark" href="#main" aria-label="Louisiana Explained home"><span class="brand-mark" aria-hidden="true">✿</span>Louisiana Explained</a>
       <nav aria-label="Main navigation">
         <a href="#research">Research</a>
-        <a href="#surveys">Surveys</a>
+        <a href="/lpop/">Public Opinion</a>
         <a href="#about">About</a>
       </nav>
     </div>
@@ -253,12 +253,13 @@ nav a:hover, .text-link:hover { text-decoration-thickness: 2px; text-decoration-
           <p>We ask Louisiana residents directly about their experiences, concerns, and priorities.</p>
         </div>
         <div class="survey-card">
-          <p class="eyebrow">Louisiana Public Opinion Project</p>
+          <p class="eyebrow"><a href="/lpop/">Louisiana Public Opinion Project</a> · Flagship survey</p>
           <h3>Louisiana Security &amp; Quality of Life Survey</h3>
           <p>Share your experience with the cost of living, public services, and everyday life in Louisiana. Open to Louisiana residents age 18 and older. Participation is voluntary.</p>
           <div class="actions">
             <a class="button button-blue" href="https://forms.gle/9Zv228tsxpU4u9mh9">Take the survey</a>
-            <a class="text-link" href="#security-and-quality-of-life">Survey details</a>
+            <a class="text-link" href="/lpop/lsqls/">Survey details</a>
+            <a class="text-link" href="/lpop/methodology/">Methodology</a>
           </div>
         </div>
       </div>
@@ -267,7 +268,7 @@ nav a:hover, .text-link:hover { text-decoration-thickness: 2px; text-decoration-
       <h2 id="about-title">About the publication</h2>
       <div>
         <p>Louisiana Explained is a nonpartisan editorial branch focused on Louisiana’s people, economy, and institutions. We use public datasets and surveys to answer questions about life in the state.</p>
-        <p>Our research briefs identify their sources, explain how estimates were made, and describe what the data can tell us. The Louisiana Public Opinion Project reports survey findings in aggregate, alongside its methods and limitations.</p>
+        <p>Our research briefs identify their sources, explain how estimates were made, and describe what the data can tell us. The <a href="/lpop/">Louisiana Public Opinion Project</a> reports survey findings in aggregate, alongside its methods and limitations.</p>
       </div>
     </section>
   <section class="standalone-detail" id="foreign-born-population">
@@ -341,25 +342,23 @@ nav a:hover, .text-link:hover { text-decoration-thickness: 2px; text-decoration-
         <a href="#surveys">Back to surveys</a>
         <p class="eyebrow">Louisiana Public Opinion Project</p>
         <h2>Louisiana Security &amp; Quality of Life Survey</h2>
-        <p class="dek">A survey of Louisiana residents’ economic circumstances, public services, quality of life, and expectations for the state’s future.</p>
+        <p class="dek">This survey now has its own page in the Louisiana Public Opinion Project.</p>
       </div>
     </header>
     <article class="wrap article-content">
-      <p>The Louisiana Public Opinion Project is an independent research initiative dedicated to understanding the experiences, concerns, and opinions of Louisiana residents.</p>
-      <h2>Who can participate</h2>
-      <p>Louisiana residents who are at least 18 years old can participate. Participation is voluntary. You can skip sensitive questions or stop at any time.</p>
-      <h2>How responses will be used</h2>
-      <p>The survey does not ask for your name or street address. The project will publish findings in aggregate and explain its methods and limitations.</p>
-      <div class="actions"><a class="button button-blue" href="https://forms.gle/9Zv228tsxpU4u9mh9">Take the survey on Google Forms</a></div>
+      <div class="actions"><a class="button button-blue" href="/lpop/lsqls/">Go to the survey page</a></div>
     </article>
   </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="wordmark" href="#main"><span class="brand-mark" aria-hidden="true">✿</span>Louisiana Explained</a>
-      <nav aria-label="Footer navigation"><a href="#research">Research</a><a href="#surveys">Surveys</a><a href="#about">About</a></nav>
+      <nav aria-label="Footer navigation"><a href="#research">Research</a><a href="/lpop/">Public Opinion</a><a href="#about">About</a></nav>
     </div>
   </footer>
+<script>
+if (location.hash === '#security-and-quality-of-life') location.replace('/lpop/lsqls/');
+</script>
 <script>
 const filters = document.querySelector('.filters');
 
