@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Louisiana Capital Region Political Atlas | Louisiana Explained</title>
+
+  <meta name="description" content="Explore the political, demographic, economic and social characteristics of Louisiana's nine-parish capital region.">
+
+  <meta name="theme-color" content="#24465C">
+
+  <link rel="canonical" href="https://louisianaexplained.org/atlas/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #24465C;
+      --ivory: #F4F1EB;
+      --gold: #B99A60;
+      --slate: #526573;
+      --deep: #152E3D;
+      --line: #D8D4CB;
+      --paper: #FBF9F4;
+      --sans: 'DM Sans', Arial, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--blue);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #846432;
+      outline-offset: 5px;
+    }
+
+    .wrap {
+      width: min(100% - 4rem, 1280px);
+      margin-inline: auto;
+    }
+
+    .masthead {
+      background: var(--ivory);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead-inner,
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 76px;
+      flex-wrap: wrap;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-family: var(--serif);
+      font-size: 2rem;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      font-family: Georgia, serif;
+      color: #816338;
+      font-size: 1.75rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-size: .94rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: .35em;
+    }
+
+    .intro {
+      padding: 4rem 0 3rem;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      max-width: 1000px;
+      margin: .75rem 0 1.25rem;
+    }
+
+    h2 {
+      font-size: 2.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .intro p {
+      max-width: 850px;
+      font-size: 1.08rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 1.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      padding: .5rem 1.25rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:first-child {
+      padding-left: 0;
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 2.75rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .stat span {
+      color: var(--slate);
+      font-size: .85rem;
+    }
+
+    .atlas-section {
+      padding: 1rem 1.5rem 3rem;
+    }
+
+    .atlas-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0 auto 1rem;
+      max-width: 1500px;
+    }
+
+    .atlas-toolbar p {
+      color: var(--slate);
+      font-size: .9rem;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: .8rem 1.25rem;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: var(--deep);
+    }
+
+    .atlas-frame {
+      max-width: 1500px;
+      margin: auto;
+      background: white;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+    }
+
+    .atlas-frame iframe {
+      display: block;
+      width: 100%;
+      min-width: 1400px;
+      height: 927px;
+      border: 0;
+    }
+
+    .methodology {
+      max-width: 900px;
+      padding: 2rem 0 4rem;
+    }
+
+    .methodology h3 {
+      font-size: 1.9rem;
+      margin-top: 2rem;
+      margin-bottom: .5rem;
+    }
+
+    .methodology p,
+    .methodology li {
+      color: var(--slate);
+    }
+
+    .parishes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .5rem 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .parishes li {
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-footer {
+      background: var(--deep);
+      color: var(--ivory);
+      padding: 1rem 0;
+    }
+
+    .site-footer .brand-mark {
+      color: var(--gold);
+    }
+
+    .skip-link:not(:focus) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .skip-link:focus {
+      position: absolute;
+      z-index: 10;
+      background: white;
+      padding: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: calc(100% - 2rem);
+      }
+
+      .masthead-inner {
+        padding: 1rem 0;
+      }
+
+      nav {
+        gap: .75rem 1rem;
+      }
+
+      .intro {
+        padding: 2rem 0;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem 0;
+      }
+
+      .stat {
+        padding: .5rem;
+        border: 0;
+      }
+
+      .atlas-section {
+        padding-inline: .75rem;
+      }
+
+      .parishes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-inner {
+        padding: 1rem 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+
+      <a class="wordmark" href="/" aria-label="Louisiana Explained home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        Louisiana Explained
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="/#research">Research</a>
+        <a href="/atlas/" aria-current="page">Interactive Atlas</a>
+        <a href="/lpop/">Public Opinion</a>
+        <a href="/#about">About</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="intro wrap">
+
+      <p class="eyebrow">Research &amp; analysis · Interactive data</p>
+
+      <h1>Louisiana Capital Region Political Atlas</h1>
+
+      <p>
+        Explore the political, demographic, economic and social
+        characteristics of Louisiana's nine-parish capital region.
+        Compare communities through historical election results,
+        population trends, household income, education, employment
+        and other indicators.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>9</strong>
+          <span>Parishes</span>
+        </div>
+
+        <div class="stat">
+          <strong>18</strong>
+          <span>Research domains</span>
+        </div>
+
+        <div class="stat">
+          <strong>1,848</strong>
+          <span>Map selections</span>
+        </div>
+
+        <div class="stat">
+          <strong>5,382</strong>
+          <span>Statistical observations</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="atlas-section" aria-label="Interactive political atlas">
+
+      <div class="atlas-toolbar">
+
+        <p id="atlas-help">
+          Select a research category and indicator to explore the region.
+          On smaller screens, scroll horizontally within the dashboard.
+        </p>
+
+        <a class="button"
+           href="https://public.tableau.com/shared/QNZD585QS"
+           target="_blank"
+           rel="noopener noreferrer">
+          Open full dashboard ↗
+        </a>
+
+      </div>
+
+      <div class="atlas-frame"
+           tabindex="0"
+           role="region"
+           aria-label="Scrollable interactive dashboard"
+           aria-describedby="atlas-help">
+
+        <iframe
+          src="https://public.tableau.com/shared/QNZD585QS?:embed=yes&amp;:showVizHome=no&amp;:toolbar=yes"
+          title="Louisiana Capital Region Political Atlas"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+
+    </section>
+
+    <section class="wrap methodology">
+
+      <p class="eyebrow">Research documentation</p>
+
+      <h2>About the atlas</h2>
+
+      <p>
+        The Louisiana Capital Region Political Atlas is an independent,
+        nonpartisan research resource developed by Louisiana Explained
+        to improve public understanding of regional conditions.
+      </p>
+
+      <h3>Geographic scope</h3>
+
+      <p>
+        The study uses a nine-parish definition of the capital region.
+      </p>
+
+      <ul class="parishes">
+        <li>Ascension</li>
+        <li>East Baton Rouge</li>
+        <li>East Feliciana</li>
+        <li>Iberville</li>
+        <li>Livingston</li>
+        <li>Pointe Coupee</li>
+        <li>St. Helena</li>
+        <li>West Baton Rouge</li>
+        <li>West Feliciana</li>
+      </ul>
+
+      <h3>Understanding the data</h3>
+
+      <p>
+        Each indicator identifies its applicable reference period and
+        original data source. Statistical margins of error are included
+        where available.
+      </p>
+
+      <p>
+        Voter turnout represents the percentage of registered voters
+        who participated in a particular election. Candidate and party
+        vote shares instead represent percentages of recorded votes
+        within the applicable contest.
+      </p>
+
+      <p>
+        Employment connectivity indicators describe primary job
+        relationships within Louisiana, rather than the number of
+        daily commuting trips.
+      </p>
+
+      <h3>Interpreting the map</h3>
+
+      <p>
+        Map colors represent the relative distribution of available
+        parish values for the selected indicator. Colors should not
+        be compared directly across different indicators or reference
+        periods.
+      </p>
+
+      <p>
+        The accompanying comparison table provides exact values.
+        Hovering over a parish reveals additional information,
+        including applicable counts, dates and data sources.
+      </p>
+
+      <h3>Data limitations</h3>
+
+      <p>
+        Some election contests have incomplete geographic coverage.
+        Unavailable observations are not treated as zero. Congressional
+        and other electoral districts may cover only portions of
+        individual parishes.
+      </p>
+
+      <p>
+        Survey estimates are subject to sampling uncertainty.
+        Differences between estimates do not necessarily establish
+        statistically significant differences or causal relationships.
+      </p>
+
+      <h3>Primary data sources</h3>
+
+      <ul>
+        <li>
+          <a href="https://www.sos.la.gov/">
+            Louisiana Secretary of State
+          </a>
+        </li>
+
+        <li>
+          <a href="https://data.census.gov/">
+            U.S. Census Bureau: American Community Survey
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.census.gov/programs-surveys/popest.html">
+            Census Population Estimates Program
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.census.gov/programs-surveys/decennial-census.html">
+            U.S. Decennial Census
+          </a>
+        </li>
+
+        <li>
+          <a href="https://lehd.ces.census.gov/">
+            Longitudinal Employer-Household Dynamics
+          </a>
+        </li>
+      </ul>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <div class="wrap footer-inner">
+
+      <a class="wordmark" href="/">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        Louisiana Explained
+      </a>
+
+      <nav aria-label="Footer navigation">
+        <a href="/#research">Research</a>
+        <a href="/atlas/">Interactive Atlas</a>
+        <a href="/lpop/">Public Opinion</a>
+        <a href="/#about">About</a>
+      </nav>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
